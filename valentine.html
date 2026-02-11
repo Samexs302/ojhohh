@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Omotoyosi ❤️</title>
+<style>
+    body {
+        text-align: center;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+        color: white;
+        margin-top: 40px;
+        padding: 20px;
+    }
+    img {
+        width: 180px;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 5px solid white;
+        box-shadow: 0 0 20px rgba(255,255,255,0.7);
+        margin-bottom: 15px;
+    }
+    h1 { font-size: 2.2em; }
+    p { font-size: 1.2em; max-width: 500px; margin: auto; }
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 12px;
+        margin: 10px;
+        cursor: pointer;
+    }
+    #yesBtn { background-color: #ff4d6d; color: white; }
+    #noBtn { background-color: white; color: #ff4d6d; }
+</style>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<img src="her.jpg" alt="Beautiful Omotoyosi 💖">
+
+<h1>Omotoyosi 💖</h1>
+<p>Every love story is beautiful but <b>ours is my favorite</b>… even though you behave like a smoker 😂</p>
+<h2>Will you be my Valentine?</h2>
+
+<button id="yesBtn">Yes of course 😍</button>
+<button id="noBtn">No 😏</button>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const messages = [
+    "Are you sure? 🥺",
+    "Think again 😭",
+    "Don’t break my heart 💔",
+    "Last chance o 👀",
+    "You know you love me 😌",
+    "Stop playing 😂",
+    "Just press Yes na 😅"
+];
+
+let i = 0;
+
+noBtn.addEventListener("click", () => {
+    noBtn.textContent = messages[i];
+    i = (i + 1) % messages.length;
+});
+
+document.getElementById("yesBtn").addEventListener("click", () => {
+    document.body.innerHTML = `
+    <h1>YAYYY OMOTOYOSI SAID YESSS 💘😍</h1>
+    <p>SAMEXS is now officially your Valentine forever 💖</p>
+    `;
+});
+
+// Fix autoplay for phones
+document.body.addEventListener("click", () => {
+    document.getElementById("bgMusic").play();
+});
+</script>
+
+</body>
+</html>
